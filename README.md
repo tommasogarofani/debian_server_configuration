@@ -4,16 +4,21 @@
 This repository is intended to collect configuration files and scripts for setting up a Debian server.
 At present, it contains the project documentation only.
 
-## What's inside
+### What's inside
 
-The repository currently contains:
+- `scripts/`: Contains shell scripts for automating server setup and configuration.
+- `docker/`: Contains Dockerfiles and related configuration for containerized applications.
+- `config/`: Contains configuration files for various services and applications.
+
 
 ```text
-.
-└── README.md
+debian_server_configuration/
+   ├── config/
+   ├── docker/
+   ├── scripts/
+   ├── .gitignore
+   └── README.md
 ```
-
-Configuration files and setup scripts will be added here as the project grows.
 
 ## Quick Start
 
