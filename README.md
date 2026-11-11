@@ -1,14 +1,15 @@
 # Debian Server Configuration
 
 ## Overview
-This repository is intended to collect configuration files and scripts for setting up a Debian server.
-At present, it contains the project documentation only.
+This repository collects versioned configuration files, setup scripts, and
+documentation for repeatable Debian server provisioning.
 
 ### What's inside
 
 - `scripts/`: Contains shell scripts for automating server setup and configuration.
 - `docker/`: Contains Dockerfiles and related configuration for containerized applications.
 - `config/`: Contains configuration files for various services and applications.
+- `docs/`: Contains service-specific setup and operational documentation.
 
 
 ```text
@@ -16,6 +17,7 @@ debian_server_configuration/
    ├── config/
    ├── docker/
    ├── scripts/
+   ├── docs/
    ├── .gitignore
    └── README.md
 ```
@@ -24,7 +26,7 @@ debian_server_configuration/
 
 ### Prerequisites
 - A minimal server installation
-- Sudo privilges for the user executing the scripts
+- Sudo privileges for the user executing the scripts
 - Internet connection for downloading packages and updates
 
 ### Installation
@@ -33,6 +35,17 @@ debian_server_configuration/
    git clone https://github.com/tommasogarofani/debian-server-configuration.git
    cd debian-server-configuration
    ```
+
+### Configure OpenSSH
+
+After adding a public key to the target user's `~/.ssh/authorized_keys`, run:
+
+```bash
+sudo ./scripts/install-ssh.sh --user <username>
+```
+
+See [`docs/ssh_config.md`](docs/ssh_config.md) for prerequisites, verification,
+and troubleshooting.
 
 ## Contributing
 Contributions are welcome! Please fork the repository or make an issue and submit a pull request with your changes.
