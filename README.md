@@ -47,6 +47,17 @@ sudo ./scripts/install-ssh.sh --user <username>
 See [`docs/ssh_config.md`](docs/ssh_config.md) for prerequisites, verification,
 and troubleshooting.
 
+### Configure Tailscale
+
+Install and connect the server to a Tailscale network:
+
+```bash
+sudo bash ./scripts/tailscale-setup.sh
+```
+
+See [`docs/tailscale_setup.md`](docs/tailscale_setup.md) for prerequisites,
+verification, and troubleshooting.
+
 ## Contributing
 Contributions are welcome! Please fork the repository or make an issue and submit a pull request with your changes.
 
