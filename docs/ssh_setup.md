@@ -32,7 +32,7 @@ ssh-copy-id -i ~/.ssh/id_ed25519.pub user@server_ip
 Then run the repository script as root or with `sudo`:
 
 ```bash
-sudo ./scripts/install-ssh.sh --user user
+sudo ./scripts/ssh_setup.sh.sh --user user
 ```
 
 The script:
