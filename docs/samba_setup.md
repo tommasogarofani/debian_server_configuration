@@ -36,10 +36,10 @@ Add this section at the end of the file:
    read only = no
    create mask = 0755
    directory mask = 0755
-   valid users = tommaso
+   valid users = user
 ```
 
-Replace `tommaso` with the local user that owns the share when necessary.
+Replace `user` with the local user that owns the share when necessary.
 
 Validate the configuration before restarting Samba:
 
