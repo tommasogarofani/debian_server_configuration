@@ -31,11 +31,11 @@ sudo mkdir -p /mnt/nas_storage
 sudo blkid /dev/sdb
 ```
 
-Add the following line to `/etc/fstab`, replacing `TUO-UUID-QUI` with the UUID
+Add the following line to `/etc/fstab`, replacing `YOUR-UUID-HERE` with the UUID
 returned by `blkid`:
 
-```text
-UUID=TUO-UUID-QUI /mnt/nas_storage ext4 defaults,noatime,nofail 0 2
+```bash
+echo "UUID=YOUR-UUID-HERE /mnt/nas_storage ext4 defaults,noatime,nofail 0 2" | sudo tee -a /etc/fstab
 ```
 
 Reload systemd, mount the filesystem, and assign ownership to the regular
@@ -44,10 +44,8 @@ server user:
 ```bash
 sudo systemctl daemon-reload
 sudo mount -a
-sudo chown -R tommaso:tommaso /mnt/nas_storage
+sudo chown -R $USER:$USER /mnt/nas_storage
 ```
-
-Replace `tommaso:tommaso` when a different user should own the storage.
 
 ## Create service directories
 
@@ -55,10 +53,5 @@ Keep the system-created `lost+found` directory untouched and create separate
 directories for each service:
 
 ```bash
-mkdir -p /mnt/nas_storage/share /mnt/nas_storage/sync
+mkdir -p /mnt/nas_storage/share
 ```
-
-- `/mnt/nas_storage/share` is exposed through Samba.
-- `/mnt/nas_storage/sync` is reserved for Syncthing.
-
-b
