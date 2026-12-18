@@ -16,7 +16,7 @@ From the repository root, run the script as root and identify the regular user
 whose Syncthing service should run:
 
 ```bash
-sudo ./scripts/syncthing_setup.sh --user <username>
+sudo ./scripts/syncthing_setup.sh --user $USER
 ```
 
 The script performs the following steps:
@@ -24,12 +24,12 @@ The script performs the following steps:
 1. Installs the required APT and GPG prerequisites.
 2. Imports the Syncthing signing key and adds the Syncthing APT repository.
 3. Installs the Syncthing package.
-4. Enables and starts the per-user service `syncthing@<username>.service`.
+4. Enables and starts the per-user service `syncthing@whoami.service`.
 
 Check its status with:
 
 ```bash
-sudo systemctl status syncthing@<username>
+sudo systemctl status syncthing@whoami
 ```
 
 The service must run as the regular user, not as `root`, because its
@@ -43,7 +43,7 @@ The Syncthing web interface listens on `127.0.0.1:8384` by default. To access
 it securely from a client, open an SSH tunnel:
 
 ```bash
-ssh -L 8385:127.0.0.1:8384 your_username@server_ip
+ssh -L 8385:127.0.0.1:8384 $USER@server_ip
 ```
 
 Then open `http://localhost:8385` in the client's browser. Port `8385` avoids
@@ -56,17 +56,17 @@ interface can be exposed on the server's Tailscale address instead of using an
 SSH tunnel. Stop the service before editing its configuration:
 
 ```bash
-sudo systemctl stop syncthing@<username>
+sudo systemctl stop syncthing@whoami
 ```
 
 As the Syncthing user, back up and edit:
 
 ```bash
-sudo -u <username> cp \
-  /home/<username>/.local/state/syncthing/config.xml \
-  /home/<username>/.local/state/syncthing/config.xml.bak
-sudo -u <username> nano \
-  /home/<username>/.local/state/syncthing/config.xml
+sudo -u $USER cp \
+  ~/.local/state/syncthing/config.xml \
+  ~/.local/state/syncthing/config.xml.bak
+sudo -u $USER nano \
+  ~/.local/state/syncthing/config.xml
 ```
 
 In the `<gui>` section, set `address` to the server's Tailscale address:
@@ -78,7 +78,7 @@ In the `<gui>` section, set `address` to the server's Tailscale address:
 Start the service again:
 
 ```bash
-sudo systemctl start syncthing@<username>
+sudo systemctl start syncthing@$USER
 ```
 
 Do not expose the GUI on a public interface without authentication. Open the
@@ -91,8 +91,8 @@ From a client, open the configured address and confirm that the Syncthing
 dashboard loads. Also verify the service and recent logs:
 
 ```bash
-sudo systemctl is-active syncthing@<username>
-sudo journalctl -u syncthing@<username> -n 50 --no-pager
+sudo systemctl is-active syncthing@$USER
+sudo journalctl -u syncthing@$USER -n 50 --no-pager
 ```
 
 ## Useful operations
@@ -100,7 +100,7 @@ sudo journalctl -u syncthing@<username> -n 50 --no-pager
 Restart the service after changing its configuration:
 
 ```bash
-sudo systemctl restart syncthing@<username>
+sudo systemctl restart syncthing@$USER
 ```
 
 ## Troubleshooting
